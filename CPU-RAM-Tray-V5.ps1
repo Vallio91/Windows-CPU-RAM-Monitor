@@ -3,14 +3,14 @@
 # Right-click either tray icon and choose Exit to close both.
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-if (-not ('GoltashResourceTrayV5' -as [type])) {
+if (-not ('WindowsResourceTrayV5' -as [type])) {
 Add-Type -ReferencedAssemblies 'System.dll','System.Drawing.dll','System.Windows.Forms.dll' -TypeDefinition @'
 using System;
 using System.Drawing;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 
-public sealed class GoltashResourceTrayV5 : ApplicationContext {
+public sealed class WindowsResourceTrayV5 : ApplicationContext {
     [StructLayout(LayoutKind.Sequential)] struct MEM {
         public uint Size, Load;
         public ulong TotalPhys, AvailPhys, TotalPageFile, AvailPageFile, TotalVirtual, AvailVirtual, AvailExtendedVirtual;
@@ -24,7 +24,7 @@ public sealed class GoltashResourceTrayV5 : ApplicationContext {
     bool sampled;
     string cpuValue,ramValue;
     readonly Size iconSize = SystemInformation.SmallIconSize;
-    GoltashResourceTrayV5() {
+    WindowsResourceTrayV5() {
         menu.Items.Add("Exit CPU + RAM monitor",null,delegate { ExitThread(); });
         cpu.ContextMenuStrip=menu; ram.ContextMenuStrip=menu;
         SetIcon(cpu,"--","CPU",Color.FromArgb(255, 115, 115),ref cpuValue);
@@ -146,13 +146,13 @@ public sealed class GoltashResourceTrayV5 : ApplicationContext {
     }
     public static void Run(string readyFile) {
         bool created;
-        using(System.Threading.Mutex mutex=new System.Threading.Mutex(true,@"Local\GoltashResourceTrayV2",out created)) {
+        using(System.Threading.Mutex mutex=new System.Threading.Mutex(true,@"Local\WindowsResourceTrayV2",out created)) {
             if(!created) return;
-            try { using(GoltashResourceTrayV5 app=new GoltashResourceTrayV5()) { if(!String.IsNullOrEmpty(readyFile)) System.IO.File.WriteAllText(readyFile, System.Diagnostics.Process.GetCurrentProcess().Id.ToString()); Application.Run(app); } }
+            try { using(WindowsResourceTrayV5 app=new WindowsResourceTrayV5()) { if(!String.IsNullOrEmpty(readyFile)) System.IO.File.WriteAllText(readyFile, System.Diagnostics.Process.GetCurrentProcess().Id.ToString()); Application.Run(app); } }
             finally { mutex.ReleaseMutex(); }
         }
     }
 }
 '@
 }
-[GoltashResourceTrayV5]::Run($ReadyFile)
+[WindowsResourceTrayV5]::Run($ReadyFile)

@@ -1,7 +1,9 @@
 # Windows CPU & RAM Monitor
+
 <p align="center">
   <img src="screenshots/cpu-ram-preview.png" alt="CPU and RAM Monitor" width="96">
 </p>
+
 <div dir="rtl" align="right">
 
 ## معرفی پروژه
@@ -16,6 +18,8 @@
 - ادامه فعالیت پس از بستن CMD و امکان حذف آسان
 
 ### نصب و حذف
+
+برای ارتقا از نسخه اولیه، ابتدا فایل حذف همان نسخه را اجرا کنید.
 
 1. فایل ZIP را استخراج و نسخه قبلی مانیتور را ببندید.
 2. فایل `CPU-RAM-Install.bat` را در کنار `CPU-RAM-Tray-V5.ps1` اجرا کنید و پس از بررسی و تأیید مجوز، `Y` بزنید.
@@ -39,6 +43,8 @@ A lightweight Windows system tray utility that displays live CPU and RAM usage b
 - Continues running after CMD closes; easy uninstallation
 
 ### Install & uninstall
+
+If upgrading from the initial version, run its original uninstaller first.
 
 1. Extract the ZIP and exit any previous monitor instance.
 2. Run `CPU-RAM-Install.bat` alongside `CPU-RAM-Tray-V5.ps1`. Press `Y` after reviewing the script and confirming authorization.
