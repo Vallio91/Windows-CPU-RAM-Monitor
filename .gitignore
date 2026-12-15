@@ -1,0 +1,8 @@
+*.log
+ready.pid
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
