@@ -1,5 +1,7 @@
 # Windows CPU & RAM Monitor
-
+<p align="center">
+  <img src="screenshots/cpu-ram-preview.png" alt="CPU and RAM Monitor" width="96">
+</p>
 <div dir="rtl" align="right">
 
 ## معرفی پروژه
